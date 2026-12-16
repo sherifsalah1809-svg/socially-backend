@@ -1,1 +1,248 @@
-LyoqCiAqIFNvY2lhbGx5IC0gT0F1dGggYmFja2VuZAogKiBBdXRob3I6IFNoZXJpZiBTYWxhaAogKgogKiBNaW5pbWFsIEV4cHJlc3Mgc2VydmVyIHRoYXQgcGVyZm9ybXMgdGhlIE9BdXRoICJBdXRob3JpemF0aW9uIENvZGUiIGZsb3cKICogZm9yIEZhY2Vib29rIExvZ2luIG9uIGJlaGFsZiBvZiB0aGUgU29jaWFsbHkgZGFzaGJvYXJkIChhIHN0YXRpYyBzaXRlIG9uCiAqIEdpdEh1YiBQYWdlcyB0aGF0IGNhbm5vdCBzYWZlbHkgaG9sZCB0aGUgTWV0YSBBcHAgU2VjcmV0KS4KICoKICogRmxvdzoKICogICAxLiBGcm9udGVuZCByZWRpcmVjdHMgdGhlIGJyb3dzZXIgdG8gIEdFVCAvYXV0aC9mYWNlYm9vawogKiAgIDIuIFdlIHJlZGlyZWN0IHRvIEZhY2Vib29rJ3MgT0F1dGggZGlhbG9nCiAqICAgMy4gRmFjZWJvb2sgcmVkaXJlY3RzIGJhY2sgdG8gR0VUIC9hdXRoL2ZhY2Vib29rL2NhbGxiYWNrP2NvZGU9Li4uCiAqICAgNC4gV2UgZXhjaGFuZ2UgdGhlIGNvZGUgZm9yIGFuIGFjY2VzcyB0b2tlbiAodXNpbmcgdGhlIEFwcCBTZWNyZXQsCiAqICAgICAgd2hpY2ggbmV2ZXIgbGVhdmVzIHRoaXMgc2VydmVyKSBhbmQgZmV0Y2ggdGhlIHVzZXIncyBiYXNpYyBwcm9maWxlCiAqICAgNS4gV2Ugc3RvcmUgdGhlIHRva2VuIHNlcnZlci1zaWRlIGluIHRoZSB1c2VyJ3Mgc2Vzc2lvbiBhbmQgc2VuZCB0aGVtCiAqICAgICAgYmFjayB0byB0aGUgZnJvbnRlbmQKICogICA2LiBUaGUgZnJvbnRlbmQgY2FsbHMgR0VUIC9hcGkvc2Vzc2lvbiB0byBmaW5kIG91dCBpdCdzIGNvbm5lY3RlZAogKi8KCnJlcXVpcmUoJ2RvdGVudicpLmNvbmZpZygpOwoKY29uc3QgZXhwcmVzcyA9IHJlcXVpcmUoJ2V4cHJlc3MnKTsKY29uc3Qgc2Vzc2lvbiA9IHJlcXVpcmUoJ2V4cHJlc3Mtc2Vzc2lvbicpOwpjb25zdCBjb3JzID0gcmVxdWlyZSgnY29ycycpOwpjb25zdCBjcnlwdG8gPSByZXF1aXJlKCdjcnlwdG8nKTsKY29uc3QgZmV0Y2ggPSByZXF1aXJlKCdub2RlLWZldGNoJyk7Cgpjb25zdCB7CiAgRkFDRUJPT0tfQVBQX0lELAogIEZBQ0VCT09LX0FQUF9TRUNSRVQsCiAgU0VTU0lPTl9TRUNSRVQsCiAgRlJPTlRFTkRfVVJMLAogIEJBQ0tFTkRfVVJMLAogIFBPUlQsCn0gPSBwcm9jZXNzLmVudjsKCmNvbnN0IFJFUVVJUkVEX0VOViA9IHsKICBGQUNFQk9PS19BUFBfSUQsCiAgRkFDRUJPT0tfQVBQX1NFQ1JFVCwKICBTRVNTSU9OX1NFQ1JFVCwKICBGUk9OVEVORF9VUkwsCiAgQkFDS0VORF9VUkwsCn07CmNvbnN0IG1pc3NpbmcgPSBPYmplY3QuZW50cmllcyhSRVFVSVJFRF9FTlYpCiAgLmZpbHRlcigoWywgdl0pID0+ICF2KQogIC5tYXAoKFtrXSkgPT4gayk7CmlmIChtaXNzaW5nLmxlbmd0aCkgewogIGNvbnNvbGUuZXJyb3IoCiAgICBgTWlzc2luZyByZXF1aXJlZCBlbnZpcm9ubWVudCB2YXJpYWJsZXM6ICR7bWlzc2luZy5qb2luKCcsICcpfVxuYCArCiAgICAgICdDb3B5IC5lbnYuZXhhbXBsZSB0byAuZW52IChsb2NhbCkgb3Igc2V0IHRoZXNlIGluIFJlbmRlciA+IEVudmlyb25tZW50LicKICApOwogIHByb2Nlc3MuZXhpdCgxKTsKfQoKY29uc3QgYXBwID0gZXhwcmVzcygpOwoKLy8gLS0tIENPUlMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCi8vIFRoZSBmcm9udGVuZCBsaXZlcyBvbiBhIGRpZmZlcmVudCBvcmlnaW4gKEdpdEh1YiBQYWdlcykgdGhhbiB0aGlzCi8vIGJhY2tlbmQgKFJlbmRlciksIHNvIHdlIG5lZWQgQ09SUyB3aXRoIGNyZWRlbnRpYWxzIGVuYWJsZWQsIGFuZCB0aGUKLy8gc2Vzc2lvbiBjb29raWUgbmVlZHMgU2FtZVNpdGU9Tm9uZTsgU2VjdXJlIHRvIGJlIHNlbnQgY3Jvc3Mtc2l0ZS4KLy8KLy8gQSBicm93c2VyJ3MgT3JpZ2luIGhlYWRlciBpcyBhbHdheXMganVzdCBzY2hlbWUraG9zdCtwb3J0IC0gbmV2ZXIgYQovLyBwYXRoIG9yIGEgdHJhaWxpbmcgc2xhc2ggLSBzbyB3ZSBtdXN0IGNvbXBhcmUgYWdhaW5zdCBGUk9OVEVORF9VUkwncwovLyBvcmlnaW4sIG5vdCBpdHMgcmF3IHZhbHVlIChGUk9OVEVORF9VUkwgaXRzZWxmIG1heSBsZWdpdGltYXRlbHkgY2FycnkgYQovLyBwYXRoLCBzaW5jZSBpdCdzIGFsc28gdXNlZCB0byBidWlsZCB0aGUgcG9zdC1PQXV0aCByZWRpcmVjdCBVUkwgYmVsb3cpLgpjb25zdCBGUk9OVEVORF9PUklHSU4gPSBuZXcgVVJMKEZST05URU5EX1VSTCkub3JpZ2luOwoKYXBwLnVzZSgKICBjb3JzKHsKICAgIG9yaWdpbjogRlJPTlRFTkRfT1JJR0lOLAogICAgY3JlZGVudGlhbHM6IHRydWUsCiAgfSkKKTsKYXBwLnVzZShleHByZXNzLmpzb24oKSk7CgovLyAtLS0gU2Vzc2lvbnMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQovLyBEZWZhdWx0IE1lbW9yeVN0b3JlIGlzIGZpbmUgZm9yIGEgc2luZ2xlIHNtYWxsIFJlbmRlciBpbnN0YW5jZSB1c2VkIGJ5Ci8vIG9uZSBwZXJzb24uIElmIHlvdSBldmVyIHNjYWxlIHRvIG11bHRpcGxlIGluc3RhbmNlcywgc3dhcCB0aGlzIGZvciBhCi8vIHNoYXJlZCBzdG9yZSAoZS5nLiBjb25uZWN0LXJlZGlzKS4KY29uc3QgaXNQcm9kID0gQkFDS0VORF9VUkwuc3RhcnRzV2l0aCgnaHR0cHM6Ly8nKTsKYXBwLnNldCgndHJ1c3QgcHJveHknLCAxKTsgLy8gUmVuZGVyIHNpdHMgYmVoaW5kIGEgcHJveHk7IG5lZWRlZCBmb3Igc2VjdXJlIGNvb2tpZXMKYXBwLnVzZSgKICBzZXNzaW9uKHsKICAgIG5hbWU6ICdzb2NpYWxseS5zaWQnLAogICAgc2VjcmV0OiBTRVNTSU9OX1NFQ1JFVCwKICAgIHJlc2F2ZTogZmFsc2UsCiAgICBzYXZlVW5pbml0aWFsaXplZDogZmFsc2UsCiAgICBjb29raWU6IHsKICAgICAgaHR0cE9ubHk6IHRydWUsCiAgICAgIHNlY3VyZTogaXNQcm9kLAogICAgICBzYW1lU2l0ZTogaXNQcm9kID8gJ25vbmUnIDogJ2xheCcsCiAgICAgIG1heEFnZTogMTAwMCAqIDYwICogNjAgKiAyNCAqIDcsIC8vIDcgZGF5cwogICAgfSwKICB9KQopOwoKLy8gU2NvcGVzIHJlcXVlc3RlZCBmcm9tIEZhY2Vib29rIExvZ2luLgovLyBOT1RFOiBwYWdlc19zaG93X2xpc3QgLyBpbnN0YWdyYW1fYmFzaWMgLyBpbnN0YWdyYW1fbWFuYWdlXyogZXRjLiByZXF1aXJlCi8vIHRoZSBJbnN0YWdyYW0gR3JhcGggQVBJIGFuZCBQYWdlcyBBUEkgdXNlIGNhc2VzIHRvIGJlIGFkZGVkIHRvIHRoZSBNZXRhCi8vIGFwcCBmaXJzdCAoTWV0YSBmb3IgRGV2ZWxvcGVycyA+IFVzZSBjYXNlcyA+IEFkZCB1c2UgY2FzZXMpLCBhbmQgZm9yCi8vIHRob3NlIHBlcm1pc3Npb25zIHRvIGJlIGFwcHJvdmVkIHZpYSBBcHAgUmV2aWV3IGJlZm9yZSB0aGV5J2xsIHdvcmsgZm9yCi8vIGFueW9uZSBvdGhlciB0aGFuIHRoZSBhcHAncyBvd24gYWRtaW5zL3Rlc3RlcnMgaW4gZGV2IG1vZGUuCmNvbnN0IEZBQ0VCT09LX1NDT1BFUyA9IFsncHVibGljX3Byb2ZpbGUnLCAnZW1haWwnXS5qb2luKCcsJyk7Cgpjb25zdCBGQUNFQk9PS19SRURJUkVDVF9VUkkgPSBgJHtCQUNLRU5EX1VSTH0vYXV0aC9mYWNlYm9vay9jYWxsYmFja2A7CgpmdW5jdGlvbiByYW5kb21TdGF0ZSgpIHsKICByZXR1cm4gY3J5cHRvLnJhbmRvbUJ5dGVzKDE2KS50b1N0cmluZygnaGV4Jyk7Cn0KCi8vIC0tLSBIZWFsdGggY2hlY2sgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KYXBwLmdldCgnLycsIChyZXEsIHJlcykgPT4gewogIHJlcy5qc29uKHsgb2s6IHRydWUsIHNlcnZpY2U6ICdzb2NpYWxseS1iYWNrZW5kJyB9KTsKfSk7CgovLyAtLS0gU3RhcnQgRmFjZWJvb2sgT0F1dGggLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCmFwcC5nZXQoJy9hdXRoL2ZhY2Vib29rJywgKHJlcSwgcmVzKSA9PiB7CiAgY29uc3Qgc3RhdGUgPSByYW5kb21TdGF0ZSgpOwogIHJlcS5zZXNzaW9uLm9hdXRoU3RhdGUgPSBzdGF0ZTsKCiAgY29uc3QgdXJsID0gbmV3IFVSTCgnaHR0cHM6Ly93d3cuZmFjZWJvb2suY29tL3YyMS4wL2RpYWxvZy9vYXV0aCcpOwogIHVybC5zZWFyY2hQYXJhbXMuc2V0KCdjbGllbnRfaWQnLCBGQUNFQk9PS19BUFBfSUQpOwogIHVybC5zZWFyY2hQYXJhbXMuc2V0KCdyZWRpcmVjdF91cmknLCBGQUNFQk9PS19SRURJUkVDVF9VUkkpOwogIHVybC5zZWFyY2hQYXJhbXMuc2V0KCdzdGF0ZScsIHN0YXRlKTsKICB1cmwuc2VhcmNoUGFyYW1zLnNldCgnc2NvcGUnLCBGQUNFQk9PS19TQ09QRVMpOwogIHVybC5zZWFyY2hQYXJhbXMuc2V0KCdyZXNwb25zZV90eXBlJywgJ2NvZGUnKTsKCiAgcmVzLnJlZGlyZWN0KHVybC50b1N0cmluZygpKTsKfSk7CgovLyAtLS0gRmFjZWJvb2sgT0F1dGggY2FsbGJhY2sgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCmFwcC5nZXQoJy9hdXRoL2ZhY2Vib29rL2NhbGxiYWNrJywgYXN5bmMgKHJlcSwgcmVzKSA9PiB7CiAgY29uc3QgeyBjb2RlLCBzdGF0ZSwgZXJyb3IsIGVycm9yX2Rlc2NyaXB0aW9uOiBlcnJvckRlc2NyaXB0aW9uIH0gPSByZXEucXVlcnk7CgogIGlmIChlcnJvcikgewogICAgY29uc29sZS5lcnJvcignRmFjZWJvb2sgT0F1dGggZXJyb3I6JywgZXJyb3IsIGVycm9yRGVzY3JpcHRpb24pOwogICAgcmV0dXJuIHJlcy5yZWRpcmVjdCgKICAgICAgYCR7RlJPTlRFTkRfVVJMfS8jL2FjY291bnRzP2Vycm9yPSR7ZW5jb2RlVVJJQ29tcG9uZW50KAogICAgICAgIGVycm9yRGVzY3JpcHRpb24gfHwgZXJyb3IKICAgICAgKX1gCiAgICApOwogIH0KCiAgaWYgKCFjb2RlIHx8ICFzdGF0ZSB8fCBzdGF0ZSAhPT0gcmVxLnNlc3Npb24ub2F1dGhTdGF0ZSkgewogICAgcmV0dXJuIHJlcy5yZWRpcmVjdCgKICAgICAgYCR7RlJPTlRFTkRfVVJMfS8jL2FjY291bnRzP2Vycm9yPSR7ZW5jb2RlVVJJQ29tcG9uZW50KAogICAgICAgICdJbnZhbGlkIE9BdXRoIHN0YXRlLiBQbGVhc2UgdHJ5IGNvbm5lY3RpbmcgYWdhaW4uJwogICAgICApfWAKICAgICk7CiAgfQogIGRlbGV0ZSByZXEuc2Vzc2lvbi5vYXV0aFN0YXRlOwoKICB0cnkgewogICAgLy8gMSkgRXhjaGFuZ2UgdGhlIGF1dGhvcml6YXRpb24gY29kZSBmb3IgYSBzaG9ydC1saXZlZCBhY2Nlc3MgdG9rZW4uCiAgICBjb25zdCB0b2tlblVybCA9IG5ldyBVUkwoJ2h0dHBzOi8vZ3JhcGguZmFjZWJvb2suY29tL3YyMS4wL29hdXRoL2FjY2Vzc190b2tlbicpOwogICAgdG9rZW5Vcmwuc2VhcmNoUGFyYW1zLnNldCgnY2xpZW50X2lkJywgRkFDRUJPT0tfQVBQX0lEKTsKICAgIHRva2VuVXJsLnNlYXJjaFBhcmFtcy5zZXQoJ2NsaWVudF9zZWNyZXQnLCBGQUNFQk9PS19BUFBfU0VDUkVUKTsKICAgIHRva2VuVXJsLnNlYXJjaFBhcmFtcy5zZXQoJ3JlZGlyZWN0X3VyaScsIEZBQ0VCT09LX1JFRElSRUNUX1VSSSk7CiAgICB0b2tlblVybC5zZWFyY2hQYXJhbXMuc2V0KCdjb2RlJywgY29kZSk7CgogICAgY29uc3QgdG9rZW5SZXNwID0gYXdhaXQgZmV0Y2godG9rZW5VcmwudG9TdHJpbmcoKSk7CiAgICBjb25zdCB0b2tlbkRhdGEgPSBhd2FpdCB0b2tlblJlc3AuanNvbigpOwogICAgaWYgKCF0b2tlblJlc3Aub2sgfHwgIXRva2VuRGF0YS5hY2Nlc3NfdG9rZW4pIHsKICAgICAgdGhyb3cgbmV3IEVycm9yKAogICAgICAgIGBUb2tlbiBleGNoYW5nZSBmYWlsZWQ6ICR7SlNPTi5zdHJpbmdpZnkodG9rZW5EYXRhLmVycm9yIHx8IHRva2VuRGF0YSl9YAogICAgICApOwogICAgfQoKICAgIC8vIDIpIEV4Y2hhbmdlIGZvciBhIGxvbmctbGl2ZWQgdG9rZW4gKH42MCBkYXlzKSBzbyB0aGUgdXNlciBkb2Vzbid0CiAgICAvLyAgICBoYXZlIHRvIHJlY29ubmVjdCBjb25zdGFudGx5LgogICAgY29uc3QgbG9uZ0xpdmVkVXJsID0gbmV3IFVSTCgnaHR0cHM6Ly9ncmFwaC5mYWNlYm9vay5jb20vdjIxLjAvb2F1dGgvYWNjZXNzX3Rva2VuJyk7CiAgICBsb25nTGl2ZWRVcmwuc2VhcmNoUGFyYW1zLnNldCgnZ3JhbnRfdHlwZScsICdmYl9leGNoYW5nZV90b2tlbicpOwogICAgbG9uZ0xpdmVkVXJsLnNlYXJjaFBhcmFtcy5zZXQoJ2NsaWVudF9pZCcsIEZBQ0VCT09LX0FQUF9JRCk7CiAgICBsb25nTGl2ZWRVcmwuc2VhcmNoUGFyYW1zLnNldCgnY2xpZW50X3NlY3JldCcsIEZBQ0VCT09LX0FQUF9TRUNSRVQpOwogICAgbG9uZ0xpdmVkVXJsLnNlYXJjaFBhcmFtcy5zZXQoJ2ZiX2V4Y2hhbmdlX3Rva2VuJywgdG9rZW5EYXRhLmFjY2Vzc190b2tlbik7CgogICAgY29uc3QgbG9uZ0xpdmVkUmVzcCA9IGF3YWl0IGZldGNoKGxvbmdMaXZlZFVybC50b1N0cmluZygpKTsKICAgIGNvbnN0IGxvbmdMaXZlZERhdGEgPSBhd2FpdCBsb25nTGl2ZWRSZXNwLmpzb24oKTsKICAgIGNvbnN0IGFjY2Vzc1Rva2VuID0gbG9uZ0xpdmVkRGF0YS5hY2Nlc3NfdG9rZW4gfHwgdG9rZW5EYXRhLmFjY2Vzc190b2tlbjsKICAgIGNvbnN0IGV4cGlyZXNJbiA9IGxvbmdMaXZlZERhdGEuZXhwaXJlc19pbiB8fCB0b2tlbkRhdGEuZXhwaXJlc19pbiB8fCBudWxsOwoKICAgIC8vIDMpIEZldGNoIHRoZSB1c2VyJ3MgYmFzaWMgcHJvZmlsZS4KICAgIGNvbnN0IG1lVXJsID0gbmV3IFVSTCgnaHR0cHM6Ly9ncmFwaC5mYWNlYm9vay5jb20vdjIxLjAvbWUnKTsKICAgIG1lVXJsLnNlYXJjaFBhcmFtcy5zZXQoJ2ZpZWxkcycsICdpZCxuYW1lLGVtYWlsLHBpY3R1cmUnKTsKICAgIG1lVXJsLnNlYXJjaFBhcmFtcy5zZXQoJ2FjY2Vzc190b2tlbicsIGFjY2Vzc1Rva2VuKTsKICAgIGNvbnN0IG1lUmVzcCA9IGF3YWl0IGZldGNoKG1lVXJsLnRvU3RyaW5nKCkpOwogICAgY29uc3QgbWUgPSBhd2FpdCBtZVJlc3AuanNvbigpOwogICAgaWYgKCFtZVJlc3Aub2spIHsKICAgICAgdGhyb3cgbmV3IEVycm9yKGBGYWlsZWQgdG8gZmV0Y2ggcHJvZmlsZTogJHtKU09OLnN0cmluZ2lmeShtZSl9YCk7CiAgICB9CgogICAgLy8gNCkgU3RvcmUgc2VydmVyLXNpZGUgb25seS4gVGhlIGZyb250ZW5kIG5ldmVyIHNlZXMgdGhlIGFjY2VzcyB0b2tlbi4KICAgIHJlcS5zZXNzaW9uLmZhY2Vib29rID0gewogICAgICBhY2Nlc3NUb2tlbiwKICAgICAgZXhwaXJlc0F0OiBleHBpcmVzSW4gPyBEYXRlLm5vdygpICsgZXhwaXJlc0luICogMTAwMCA6IG51bGwsCiAgICAgIHByb2ZpbGU6IHsKICAgICAgICBpZDogbWUuaWQsCiAgICAgICAgbmFtZTogbWUubmFtZSwKICAgICAgICBlbWFpbDogbWUuZW1haWwgfHwgbnVsbCwKICAgICAgICBwaWN0dXJlOiBtZS5waWN0dXJlPy5kYXRhPy51cmwgfHwgbnVsbCwKICAgICAgfSwKICAgICAgY29ubmVjdGVkQXQ6IERhdGUubm93KCksCiAgICB9OwoKICAgIHJldHVybiByZXMucmVkaXJlY3QoYCR7RlJPTlRFTkRfVVJMfS8jL2FjY291bnRzP2Nvbm5lY3RlZD1mYWNlYm9va2ApOwogIH0gY2F0Y2ggKGVycikgewogICAgY29uc29sZS5lcnJvcignRmFjZWJvb2sgT0F1dGggY2FsbGJhY2sgZXJyb3I6JywgZXJyKTsKICAgIHJldHVybiByZXMucmVkaXJlY3QoCiAgICAgIGAke0ZST05URU5EX1VSTH0vIy9hY2NvdW50cz9lcnJvcj0ke2VuY29kZVVSSUNvbXBvbmVudCgKICAgICAgICAnU29tZXRoaW5nIHdlbnQgd3JvbmcgY29ubmVjdGluZyB5b3VyIEZhY2Vib29rIGFjY291bnQuJwogICAgICApfWAKICAgICk7CiAgfQp9KTsKCi8vIC0tLSBTZXNzaW9uIGluZm8gZm9yIHRoZSBmcm9udGVuZCAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KYXBwLmdldCgnL2FwaS9zZXNzaW9uJywgKHJlcSwgcmVzKSA9PiB7CiAgY29uc3QgZmFjZWJvb2sgPSByZXEuc2Vzc2lvbi5mYWNlYm9vazsKICByZXMuanNvbih7CiAgICBmYWNlYm9vazogZmFjZWJvb2sKICAgICAgPyB7CiAgICAgICAgICBjb25uZWN0ZWQ6IHRydWUsCiAgICAgICAgICBwcm9maWxlOiBmYWNlYm9vay5wcm9maWxlLAogICAgICAgICAgY29ubmVjdGVkQXQ6IGZhY2Vib29rLmNvbm5lY3RlZEF0LAogICAgICAgICAgZXhwaXJlc0F0OiBmYWNlYm9vay5leHBpcmVzQXQsCiAgICAgICAgfQogICAgICA6IHsgY29ubmVjdGVkOiBmYWxzZSB9LAogIH0pOwp9KTsKCi8vIC0tLSBEaXNjb25uZWN0IC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KYXBwLnBvc3QoJy9hcGkvZGlzY29ubmVjdC9mYWNlYm9vaycsIChyZXEsIHJlcykgPT4gewogIGRlbGV0ZSByZXEuc2Vzc2lvbi5mYWNlYm9vazsKICByZXMuanNvbih7IG9rOiB0cnVlIH0pOwp9KTsKCmFwcC5wb3N0KCcvYXBpL2xvZ291dCcsIChyZXEsIHJlcykgPT4gewogIHJlcS5zZXNzaW9uLmRlc3Ryb3koKCkgPT4gewogICAgcmVzLmNsZWFyQ29va2llKCdzb2NpYWxseS5zaWQnKTsKICAgIHJlcy5qc29uKHsgb2s6IHRydWUgfSk7CiAgfSk7Cn0pOwoKY29uc3QgcG9ydCA9IFBPUlQgfHwgMzAwMDsKYXBwLmxpc3Rlbihwb3J0LCAoKSA9PiB7CiAgY29uc29sZS5sb2coYHNvY2lhbGx5LWJhY2tlbmQgbGlzdGVuaW5nIG9uIHBvcnQgJHtwb3J0fWApOwogIGNvbnNvbGUubG9nKGBGYWNlYm9vayByZWRpcmVjdF91cmkgY29uZmlndXJlZCBhczogJHtGQUNFQk9PS19SRURJUkVDVF9VUkl9YCk7Cn0pOwo=
+/**
+ * Socially - OAuth backend
+ * Author: Sherif Salah
+ *
+ * Minimal Express server that performs the OAuth "Authorization Code" flow
+ * for Facebook Login on behalf of the Socially dashboard (a static site on
+ * GitHub Pages that cannot safely hold the Meta App Secret).
+ *
+ * Flow:
+ *   1. Frontend redirects the browser to  GET /auth/facebook
+ *   2. We redirect to Facebook's OAuth dialog
+ *   3. Facebook redirects back to GET /auth/facebook/callback?code=...
+ *   4. We exchange the code for an access token (using the App Secret,
+ *      which never leaves this server) and fetch the user's basic profile
+ *   5. We store the token server-side in the user's session and send them
+ *      back to the frontend
+ *   6. The frontend calls GET /api/session to find out it's connected
+ */
+
+require('dotenv').config();
+
+const express = require('express');
+const session = require('express-session');
+const cors = require('cors');
+const crypto = require('crypto');
+const fetch = require('node-fetch');
+
+const {
+  FACEBOOK_APP_ID,
+  FACEBOOK_APP_SECRET,
+  SESSION_SECRET,
+  FRONTEND_URL,
+  BACKEND_URL,
+  PORT,
+} = process.env;
+
+const REQUIRED_ENV = {
+  FACEBOOK_APP_ID,
+  FACEBOOK_APP_SECRET,
+  SESSION_SECRET,
+  FRONTEND_URL,
+  BACKEND_URL,
+};
+const missing = Object.entries(REQUIRED_ENV)
+  .filter(([, v]) => !v)
+  .map(([k]) => k);
+if (missing.length) {
+  console.error(
+    `Missing required environment variables: ${missing.join(', ')}\n` +
+      'Copy .env.example to .env (local) or set these in Render > Environment.'
+  );
+  process.exit(1);
+}
+
+const app = express();
+
+// --- CORS ------------------------------------------------------------------
+// The frontend lives on a different origin (GitHub Pages) than this
+// backend (Render), so we need CORS with credentials enabled, and the
+// session cookie needs SameSite=None; Secure to be sent cross-site.
+//
+// A browser's Origin header is always just scheme+host+port - never a
+// path or a trailing slash - so we must compare against FRONTEND_URL's
+// origin, not its raw value (FRONTEND_URL itself may legitimately carry a
+// path, since it's also used to build the post-OAuth redirect URL below).
+const FRONTEND_ORIGIN = new URL(FRONTEND_URL).origin;
+
+app.use(
+  cors({
+    origin: FRONTEND_ORIGIN,
+    credentials: true,
+  })
+);
+app.use(express.json());
+
+// --- Sessions -------------------------------------------------------------
+// Default MemoryStore is fine for a single small Render instance used by
+// one person. If you ever scale to multiple instances, swap this for a
+// shared store (e.g. connect-redis).
+const isProd = BACKEND_URL.startsWith('https://');
+app.set('trust proxy', 1); // Render sits behind a proxy; needed for secure cookies
+app.use(
+  session({
+    name: 'socially.sid',
+    secret: SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      secure: isProd,
+      sameSite: isProd ? 'none' : 'lax',
+      maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days
+    },
+  })
+);
+
+// Scopes requested from Facebook Login.
+// NOTE: pages_show_list / instagram_basic / instagram_manage_* etc. require
+// the Instagram Graph API and Pages API use cases to be added to the Meta
+// app first (Meta for Developers > Use cases > Add use cases), and for
+// those permissions to be approved via App Review before they'll work for
+// anyone other than the app's own admins/testers in dev mode.
+const FACEBOOK_SCOPES = ['public_profile', 'email'].join(',');
+
+const FACEBOOK_REDIRECT_URI = `${BACKEND_URL}/auth/facebook/callback`;
+
+function randomState() {
+  return crypto.randomBytes(16).toString('hex');
+}
+
+// --- Health check --------------------------------------------------------
+app.get('/', (req, res) => {
+  res.json({ ok: true, service: 'socially-backend' });
+});
+
+// --- Start Facebook OAuth ------------------------------------------------
+app.get('/auth/facebook', (req, res) => {
+  const state = randomState();
+  req.session.oauthState = state;
+
+  const url = new URL('https://www.facebook.com/v21.0/dialog/oauth');
+  url.searchParams.set('client_id', FACEBOOK_APP_ID);
+  url.searchParams.set('redirect_uri', FACEBOOK_REDIRECT_URI);
+  url.searchParams.set('state', state);
+  url.searchParams.set('scope', FACEBOOK_SCOPES);
+  url.searchParams.set('response_type', 'code');
+
+  res.redirect(url.toString());
+});
+
+// --- Facebook OAuth callback ---------------------------------------------
+app.get('/auth/facebook/callback', async (req, res) => {
+  const { code, state, error, error_description: errorDescription } = req.query;
+
+  if (error) {
+    console.error('Facebook OAuth error:', error, errorDescription);
+    return res.redirect(
+      `${FRONTEND_URL}/#/accounts?error=${encodeURIComponent(
+        errorDescription || error
+      )}`
+    );
+  }
+
+  if (!code || !state || state !== req.session.oauthState) {
+    return res.redirect(
+      `${FRONTEND_URL}/#/accounts?error=${encodeURIComponent(
+        'Invalid OAuth state. Please try connecting again.'
+      )}`
+    );
+  }
+  delete req.session.oauthState;
+
+  try {
+    // 1) Exchange the authorization code for a short-lived access token.
+    const tokenUrl = new URL('https://graph.facebook.com/v21.0/oauth/access_token');
+    tokenUrl.searchParams.set('client_id', FACEBOOK_APP_ID);
+    tokenUrl.searchParams.set('client_secret', FACEBOOK_APP_SECRET);
+    tokenUrl.searchParams.set('redirect_uri', FACEBOOK_REDIRECT_URI);
+    tokenUrl.searchParams.set('code', code);
+
+    const tokenResp = await fetch(tokenUrl.toString());
+    const tokenData = await tokenResp.json();
+    if (!tokenResp.ok || !tokenData.access_token) {
+      throw new Error(
+        `Token exchange failed: ${JSON.stringify(tokenData.error || tokenData)}`
+      );
+    }
+
+    // 2) Exchange for a long-lived token (~60 days) so the user doesn't
+    //    have to reconnect constantly.
+    const longLivedUrl = new URL('https://graph.facebook.com/v21.0/oauth/access_token');
+    longLivedUrl.searchParams.set('grant_type', 'fb_exchange_token');
+    longLivedUrl.searchParams.set('client_id', FACEBOOK_APP_ID);
+    longLivedUrl.searchParams.set('client_secret', FACEBOOK_APP_SECRET);
+    longLivedUrl.searchParams.set('fb_exchange_token', tokenData.access_token);
+
+    const longLivedResp = await fetch(longLivedUrl.toString());
+    const longLivedData = await longLivedResp.json();
+    const accessToken = longLivedData.access_token || tokenData.access_token;
+    const expiresIn = longLivedData.expires_in || tokenData.expires_in || null;
+
+    // 3) Fetch the user's basic profile.
+    const meUrl = new URL('https://graph.facebook.com/v21.0/me');
+    meUrl.searchParams.set('fields', 'id,name,email,picture');
+    meUrl.searchParams.set('access_token', accessToken);
+    const meResp = await fetch(meUrl.toString());
+    const me = await meResp.json();
+    if (!meResp.ok) {
+      throw new Error(`Failed to fetch profile: ${JSON.stringify(me)}`);
+    }
+
+    // 4) Store server-side only. The frontend never sees the access token.
+    req.session.facebook = {
+      accessToken,
+      expiresAt: expiresIn ? Date.now() + expiresIn * 1000 : null,
+      profile: {
+        id: me.id,
+        name: me.name,
+        email: me.email || null,
+        picture: me.picture?.data?.url || null,
+      },
+      connectedAt: Date.now(),
+    };
+
+    return res.redirect(`${FRONTEND_URL}/#/accounts?connected=facebook`);
+  } catch (err) {
+    console.error('Facebook OAuth callback error:', err);
+    return res.redirect(
+      `${FRONTEND_URL}/#/accounts?error=${encodeURIComponent(
+        'Something went wrong connecting your Facebook account.'
+      )}`
+    );
+  }
+});
+
+// --- Session info for the frontend ---------------------------------------
+app.get('/api/session', (req, res) => {
+  const facebook = req.session.facebook;
+  res.json({
+    facebook: facebook
+      ? {
+          connected: true,
+          profile: facebook.profile,
+          connectedAt: facebook.connectedAt,
+          expiresAt: facebook.expiresAt,
+        }
+      : { connected: false },
+  });
+});
+
+// --- Disconnect -------------------------------------------------------------
+app.post('/api/disconnect/facebook', (req, res) => {
+  delete req.session.facebook;
+  res.json({ ok: true });
+});
+
+app.post('/api/logout', (req, res) => {
+  req.session.destroy(() => {
+    res.clearCookie('socially.sid');
+    res.json({ ok: true });
+  });
+});
+
+const port = PORT || 3000;
+app.listen(port, () => {
+  console.log(`socially-backend listening on port ${port}`);
+  console.log(`Facebook redirect_uri configured as: ${FACEBOOK_REDIRECT_URI}`);
+});
