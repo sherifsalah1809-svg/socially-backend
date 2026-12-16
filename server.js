@@ -129,7 +129,7 @@ const FACEBOOK_REDIRECT_URI = `${BACKEND_URL}/auth/facebook/callback`;
 // administrative bookkeeping and unrelated to what the app can post to.
 const LINKEDIN_SCOPES = ['openid', 'profile', 'email', 'w_member_social'].join(' ');
 const LINKEDIN_REDIRECT_URI = `${BACKEND_URL}/auth/linkedin/callback`;
-const LINKEDIN_API_VERSION = '202411'; // LinkedIn-Version header for /rest/* endpoints
+const LINKEDIN_API_VERSION = '202610'; // LinkedIn-Version header for /rest/* endpoints
 
 function randomState() {
   return crypto.randomBytes(16).toString('hex');
