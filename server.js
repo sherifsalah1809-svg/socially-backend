@@ -3,10 +3,10 @@
  * Author: Sherif Salah
  *
  * Minimal Express server that performs the OAuth "Authorization Code" flow
- * for Facebook Login on behalf of the Socially dashboard (a static site on
- * GitHub Pages that cannot safely hold the Meta App Secret).
+ * for Facebook Login and LinkedIn Login on behalf of the Socially dashboard
+ * (a static site on GitHub Pages that cannot safely hold API secrets).
  *
- * Flow:
+ * Facebook flow:
  *   1. Frontend redirects the browser to  GET /auth/facebook
  *   2. We redirect to Facebook's OAuth dialog
  *   3. Facebook redirects back to GET /auth/facebook/callback?code=...
@@ -15,6 +15,11 @@
  *   5. We store the token server-side in the user's session and send them
  *      back to the frontend
  *   6. The frontend calls GET /api/session to find out it's connected
+ *
+ * LinkedIn flow mirrors the Facebook flow above (see /auth/linkedin and
+ * /auth/linkedin/callback), using LinkedIn's OpenID Connect userinfo
+ * endpoint for the profile and the w_member_social scope + /rest/posts
+ * endpoint to publish to the member's personal profile.
  */
 
 require('dotenv').config();
@@ -28,6 +33,8 @@ const fetch = require('node-fetch');
 const {
   FACEBOOK_APP_ID,
   FACEBOOK_APP_SECRET,
+  LINKEDIN_CLIENT_ID,
+  LINKEDIN_CLIENT_SECRET,
   SESSION_SECRET,
   FRONTEND_URL,
   BACKEND_URL,
@@ -50,6 +57,16 @@ if (missing.length) {
       'Copy .env.example to .env (local) or set these in Render > Environment.'
   );
   process.exit(1);
+}
+
+// LinkedIn credentials are optional at boot time (so the server doesn't go
+// down while they're still being configured in Render). If they're not set,
+// /auth/linkedin responds with a clear error instead of crashing.
+const LINKEDIN_CONFIGURED = Boolean(LINKEDIN_CLIENT_ID && LINKEDIN_CLIENT_SECRET);
+if (!LINKEDIN_CONFIGURED) {
+  console.warn(
+    'LINKEDIN_CLIENT_ID / LINKEDIN_CLIENT_SECRET not set - LinkedIn login is disabled until configured.'
+  );
 }
 
 const app = express();
@@ -101,8 +118,18 @@ app.use(
 // those permissions to be approved via App Review before they'll work for
 // anyone other than the app's own admins/testers in dev mode.
 const FACEBOOK_SCOPES = ['public_profile', 'email'].join(',');
-
 const FACEBOOK_REDIRECT_URI = `${BACKEND_URL}/auth/facebook/callback`;
+
+// Scopes requested from LinkedIn Login. openid/profile/email come from the
+// self-serve "Sign In with LinkedIn using OpenID Connect" product;
+// w_member_social (posting to the member's own profile) comes from the
+// self-serve "Share on LinkedIn" product. Neither requires a Company Page
+// business-use review - only LinkedIn's Developer Portal's app-creation
+// step requires linking the app to *some* Page, which is purely
+// administrative bookkeeping and unrelated to what the app can post to.
+const LINKEDIN_SCOPES = ['openid', 'profile', 'email', 'w_member_social'].join(' ');
+const LINKEDIN_REDIRECT_URI = `${BACKEND_URL}/auth/linkedin/callback`;
+const LINKEDIN_API_VERSION = '202411'; // LinkedIn-Version header for /rest/* endpoints
 
 function randomState() {
   return crypto.randomBytes(16).toString('hex');
@@ -213,9 +240,107 @@ app.get('/auth/facebook/callback', async (req, res) => {
   }
 });
 
+// --- Start LinkedIn OAuth --------------------------------------------------
+app.get('/auth/linkedin', (req, res) => {
+  if (!LINKEDIN_CONFIGURED) {
+    return res.redirect(
+      `${FRONTEND_URL}/#/accounts?error=${encodeURIComponent(
+        'LinkedIn login is not configured on the server yet.'
+      )}`
+    );
+  }
+
+  const state = randomState();
+  req.session.linkedinOauthState = state;
+
+  const url = new URL('https://www.linkedin.com/oauth/v2/authorization');
+  url.searchParams.set('response_type', 'code');
+  url.searchParams.set('client_id', LINKEDIN_CLIENT_ID);
+  url.searchParams.set('redirect_uri', LINKEDIN_REDIRECT_URI);
+  url.searchParams.set('state', state);
+  url.searchParams.set('scope', LINKEDIN_SCOPES);
+
+  res.redirect(url.toString());
+});
+
+// --- LinkedIn OAuth callback -----------------------------------------------
+app.get('/auth/linkedin/callback', async (req, res) => {
+  const { code, state, error, error_description: errorDescription } = req.query;
+
+  if (error) {
+    console.error('LinkedIn OAuth error:', error, errorDescription);
+    return res.redirect(
+      `${FRONTEND_URL}/#/accounts?error=${encodeURIComponent(
+        errorDescription || error
+      )}`
+    );
+  }
+
+  if (!code || !state || state !== req.session.linkedinOauthState) {
+    return res.redirect(
+      `${FRONTEND_URL}/#/accounts?error=${encodeURIComponent(
+        'Invalid OAuth state. Please try connecting again.'
+      )}`
+    );
+  }
+  delete req.session.linkedinOauthState;
+
+  try {
+    // 1) Exchange the authorization code for an access token.
+    const tokenResp = await fetch('https://www.linkedin.com/oauth/v2/accessToken', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        grant_type: 'authorization_code',
+        code,
+        redirect_uri: LINKEDIN_REDIRECT_URI,
+        client_id: LINKEDIN_CLIENT_ID,
+        client_secret: LINKEDIN_CLIENT_SECRET,
+      }),
+    });
+    const tokenData = await tokenResp.json();
+    if (!tokenResp.ok || !tokenData.access_token) {
+      throw new Error(`Token exchange failed: ${JSON.stringify(tokenData)}`);
+    }
+
+    // 2) Fetch the member's profile via the OpenID Connect userinfo endpoint.
+    const userinfoResp = await fetch('https://api.linkedin.com/v2/userinfo', {
+      headers: { Authorization: `Bearer ${tokenData.access_token}` },
+    });
+    const userinfo = await userinfoResp.json();
+    if (!userinfoResp.ok) {
+      throw new Error(`Failed to fetch profile: ${JSON.stringify(userinfo)}`);
+    }
+
+    // 3) Store server-side only. The frontend never sees the access token.
+    //    `sub` is the member's unique id, used to build their URN for posting.
+    req.session.linkedin = {
+      accessToken: tokenData.access_token,
+      expiresAt: tokenData.expires_in ? Date.now() + tokenData.expires_in * 1000 : null,
+      profile: {
+        id: userinfo.sub,
+        name: userinfo.name,
+        email: userinfo.email || null,
+        picture: userinfo.picture || null,
+      },
+      connectedAt: Date.now(),
+    };
+
+    return res.redirect(`${FRONTEND_URL}/#/accounts?connected=linkedin`);
+  } catch (err) {
+    console.error('LinkedIn OAuth callback error:', err);
+    return res.redirect(
+      `${FRONTEND_URL}/#/accounts?error=${encodeURIComponent(
+        'Something went wrong connecting your LinkedIn account.'
+      )}`
+    );
+  }
+});
+
 // --- Session info for the frontend ---------------------------------------
 app.get('/api/session', (req, res) => {
   const facebook = req.session.facebook;
+  const linkedin = req.session.linkedin;
   res.json({
     facebook: facebook
       ? {
@@ -225,6 +350,14 @@ app.get('/api/session', (req, res) => {
           expiresAt: facebook.expiresAt,
         }
       : { connected: false },
+    linkedin: linkedin
+      ? {
+          connected: true,
+          profile: linkedin.profile,
+          connectedAt: linkedin.connectedAt,
+          expiresAt: linkedin.expiresAt,
+        }
+      : { connected: false },
   });
 });
 
@@ -232,6 +365,64 @@ app.get('/api/session', (req, res) => {
 app.post('/api/disconnect/facebook', (req, res) => {
   delete req.session.facebook;
   res.json({ ok: true });
+});
+
+app.post('/api/disconnect/linkedin', (req, res) => {
+  delete req.session.linkedin;
+  res.json({ ok: true });
+});
+
+// --- Post to LinkedIn -------------------------------------------------------
+// Publishes a text post to the connected member's own LinkedIn profile using
+// the w_member_social scope and LinkedIn's modern /rest/posts endpoint.
+app.post('/api/post/linkedin', async (req, res) => {
+  const linkedin = req.session.linkedin;
+  if (!linkedin) {
+    return res.status(401).json({ error: 'LinkedIn account is not connected.' });
+  }
+
+  const text = (req.body && req.body.text || '').trim();
+  if (!text) {
+    return res.status(400).json({ error: 'Post text is required.' });
+  }
+
+  try {
+    const authorUrn = `urn:li:person:${linkedin.profile.id}`;
+    const postResp = await fetch('https://api.linkedin.com/rest/posts', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${linkedin.accessToken}`,
+        'Content-Type': 'application/json',
+        'X-Restli-Protocol-Version': '2.0.0',
+        'LinkedIn-Version': LINKEDIN_API_VERSION,
+      },
+      body: JSON.stringify({
+        author: authorUrn,
+        commentary: text,
+        visibility: 'PUBLIC',
+        distribution: {
+          feedDistribution: 'MAIN_FEED',
+          targetEntities: [],
+          thirdPartyDistributionChannels: [],
+        },
+        lifecycleState: 'PUBLISHED',
+        isReshareDisabledByAuthor: false,
+      }),
+    });
+
+    if (!postResp.ok) {
+      const errBody = await postResp.text();
+      throw new Error(`LinkedIn post failed (${postResp.status}): ${errBody}`);
+    }
+
+    // A successful create returns 201 with the new post's URN in the
+    // x-restli-id response header (empty body).
+    const postId = postResp.headers.get('x-restli-id');
+    return res.json({ ok: true, postId });
+  } catch (err) {
+    console.error('LinkedIn post error:', err);
+    return res.status(502).json({ error: 'Failed to publish post to LinkedIn.' });
+  }
 });
 
 app.post('/api/logout', (req, res) => {
@@ -245,4 +436,5 @@ const port = PORT || 3000;
 app.listen(port, () => {
   console.log(`socially-backend listening on port ${port}`);
   console.log(`Facebook redirect_uri configured as: ${FACEBOOK_REDIRECT_URI}`);
+  console.log(`LinkedIn redirect_uri configured as: ${LINKEDIN_REDIRECT_URI}`);
 });
